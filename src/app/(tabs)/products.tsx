@@ -61,7 +61,7 @@ export default function Products() {
         className="absolute bottom-4 right-4 size-16 items-center justify-center rounded-full bg-primary shadow-lg active:opacity-80"
         onPress={() => router.push("/products/new")}
       >
-        <Icon as={Plus} className="size-18 text-primary-foreground" />
+        <Icon as={Plus} className="text-primary-foreground" />
       </Pressable>
     </View>
   );

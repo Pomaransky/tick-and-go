@@ -1,7 +1,10 @@
+import { removeListItem } from "@/features/lists/actions/removeListItem";
+import { updateListItem } from "@/features/lists/actions/updateListItem";
 import { ListItem } from "@/features/lists/types";
 import { getListItemName } from "@/features/lists/utils/getListItemName";
-import { Product } from "@/features/products/types";
 import { formatQuantity } from "@/features/products/utils/formatQuantity";
+import { useAppStore } from "@/store/useAppStore";
+import { router } from "expo-router";
 import { CircleCheck, Pencil, Trash2 } from "lucide-react-native";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,23 +12,19 @@ import { Pressable, SectionList, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "./icon";
 
+const EMPTY_ITEMS: ListItem[] = [];
+
 type ShoppingListProps = {
-  items: ListItem[];
-  products: Record<string, Product>;
-  onDeleteItem: (itemId: string) => void;
-  onEditItem: (itemId: string) => void;
-  onToggleItem: (itemId: string, checked: boolean) => void;
+  listId: string;
 };
 
-export function ShoppingList({
-  items,
-  products,
-  onDeleteItem,
-  onEditItem,
-  onToggleItem,
-}: ShoppingListProps) {
+export function ShoppingList({ listId }: ShoppingListProps) {
   const insets = useSafeAreaInsets();
   const { t, i18n } = useTranslation();
+  const products = useAppStore((state) => state.products);
+  const items = useAppStore(
+    (state) => state.lists[listId]?.items ?? EMPTY_ITEMS
+  );
 
   const sections = useMemo(() => {
     const grouped: Record<string, ListItem[]> = {};
@@ -78,8 +77,7 @@ export function ShoppingList({
           <View>
             <Text className="text-center text-lg text-muted">{title}</Text>
           </View>
-        )
-
+        );
       }}
       renderItem={({ item }) => (
         <View className="flex-row items-center gap-2 rounded-lg border border-border px-2 py-3 dark:border-border-dark">
@@ -88,7 +86,7 @@ export function ShoppingList({
             accessibilityRole="button"
             className="p-2"
             hitSlop={4}
-            onPress={() => onDeleteItem(item.id)}
+            onPress={() => removeListItem(listId, item.id)}
           >
             <Icon as={Trash2} className="size-5 text-danger" />
           </Pressable>
@@ -121,7 +119,12 @@ export function ShoppingList({
               accessibilityRole="button"
               className="p-2"
               hitSlop={4}
-              onPress={() => onEditItem(item.id)}
+              onPress={() =>
+                router.push({
+                  pathname: "/lists/[id]/edit",
+                  params: { id: listId, itemId: item.id },
+                })
+              }
             >
               <Icon
                 as={Pencil}
@@ -135,7 +138,9 @@ export function ShoppingList({
               accessibilityState={{ checked: item.checked }}
               className="p-2"
               hitSlop={4}
-              onPress={() => onToggleItem(item.id, !item.checked)}
+              onPress={() =>
+                updateListItem(listId, item.id, { checked: !item.checked })
+              }
             >
               <Icon
                 as={CircleCheck}
