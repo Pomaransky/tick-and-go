@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 
-import { ProductForm } from "@/features/products/components/product-form";
 import { Unit } from "@/data/units";
 import { addProduct } from "@/features/products/actions/addProduct";
-import { createNewProductSchema } from "@/features/products/productSchemas";
+import { ProductForm } from "@/features/products/components/product-form";
 import { useProducts } from "@/features/products/hooks/useProducts";
+import { createNewProductSchema } from "@/features/products/product-schemas";
 import { formatQuantityInput } from "@/features/products/utils/formatQuantityInput";
 import { normalizeText } from "@/utils/normalizeText";
 

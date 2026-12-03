@@ -8,8 +8,8 @@ import { Icon } from "@/components/icon";
 
 interface FormSheetProps {
   title: string;
-  submitLabel: string;
-  onSubmit: () => void;
+  submitLabel?: string;
+  onSubmit?: () => void;
   children: React.ReactNode;
 }
 
@@ -47,15 +47,17 @@ export function FormSheet({
 
       {children}
 
-      <Pressable
-        accessibilityRole="button"
-        className="items-center rounded-lg bg-primary py-3 active:opacity-80"
-        onPress={onSubmit}
-      >
-        <Text className="text-base font-semibold text-primary-foreground">
-          {submitLabel}
-        </Text>
-      </Pressable>
+      {submitLabel && onSubmit && (
+        <Pressable
+          accessibilityRole="button"
+          className="items-center rounded-lg bg-primary py-3 active:opacity-80"
+          onPress={onSubmit}
+        >
+          <Text className="text-base font-semibold text-primary-foreground">
+            {submitLabel}
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }

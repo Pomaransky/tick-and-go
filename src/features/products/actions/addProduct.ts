@@ -1,4 +1,4 @@
-import type { NewProduct } from "@/features/products/productSchemas";
+import type { NewProduct } from "@/features/products/product-schemas";
 import { useAppStore } from "@/store/useAppStore";
 import { generateShortId } from "@/utils/generateShortId";
 

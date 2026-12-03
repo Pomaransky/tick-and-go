@@ -9,7 +9,7 @@ import { createList } from "@/features/lists/actions/createList";
 import {
   type ListFormErrorCode,
   listNameSchema,
-} from "@/features/lists/listSchemas";
+} from "@/features/lists/list-schemas";
 
 export default function NewList() {
   const { t } = useTranslation();

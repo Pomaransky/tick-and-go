@@ -1,4 +1,4 @@
-import type { ProductDefaults } from "@/features/products/productSchemas";
+import type { ProductDefaults } from "@/features/products/product-schemas";
 import { useAppStore } from "@/store/useAppStore";
 
 export function updateProductDefaults(id: string, defaults: ProductDefaults) {

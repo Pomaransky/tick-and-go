@@ -20,9 +20,10 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
-          name="settings"
-          options={{ title: t("common.settings") }}
+          name="settings/index"
+          options={{ title: t("settings.title") }}
         />
+        <Stack.Screen name="settings/select" options={formSheetOptions} />
         <Stack.Screen name="products/[id]" options={formSheetOptions} />
         <Stack.Screen name="products/new" options={formSheetOptions} />
         <Stack.Screen

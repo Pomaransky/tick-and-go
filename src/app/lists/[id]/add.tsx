@@ -10,7 +10,7 @@ import { useProducts } from "@/features/products/hooks/useProducts";
 import {
   createNewProductSchema,
   productDefaultsSchema,
-} from "@/features/products/productSchemas";
+} from "@/features/products/product-schemas";
 import { formatQuantityInput } from "@/features/products/utils/formatQuantityInput";
 import { getProductName } from "@/features/products/utils/getProductName";
 import { useAppStore } from "@/store/useAppStore";

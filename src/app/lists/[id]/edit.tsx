@@ -8,7 +8,7 @@ import { ProductForm } from "@/features/products/components/product-form";
 import {
   createNewProductSchema,
   productDefaultsSchema,
-} from "@/features/products/productSchemas";
+} from "@/features/products/product-schemas";
 import { formatQuantityInput } from "@/features/products/utils/formatQuantityInput";
 import { useAppStore } from "@/store/useAppStore";
 

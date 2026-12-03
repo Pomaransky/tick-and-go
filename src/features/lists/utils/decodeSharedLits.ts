@@ -3,7 +3,7 @@ import {
 } from "lz-string";
 
 import { Unit, units } from "@/data/units";
-import { compactListTupleSchema, sharedListSchema } from "@/features/lists/listSchemas";
+import { compactListTupleSchema, sharedListSchema } from "@/features/lists/list-schemas";
 import type { ShoppingList } from "@/features/lists/types";
 
 export function decodeSharedList(rawInput: string): Omit<ShoppingList, 'createdAt'> | null {
