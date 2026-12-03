@@ -16,7 +16,7 @@ import type {
   ProductDefaults,
   ProductFormErrorCode,
   ProductFormValues,
-} from "@/features/products/productSchemas";
+} from "@/features/products/product-schemas";
 
 type FieldErrors = Partial<
   Record<keyof ProductFormValues, ProductFormErrorCode>

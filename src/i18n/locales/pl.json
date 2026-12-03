@@ -1,7 +1,6 @@
 {
   "common": {
     "appTitle": "Tick & Go: Szybkie zakupy",
-    "settings": "Ustawienia",
     "tabs": {
       "shopping": "Zakupy",
       "lists": "Listy",
@@ -80,5 +79,12 @@
     "l": "l",
     "ml": "ml",
     "pack": "opak."
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "language": "Język",
+    "theme": "Motyw",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny"
   }
 }

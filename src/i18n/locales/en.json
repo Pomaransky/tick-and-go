@@ -1,7 +1,6 @@
 {
   "common": {
     "appTitle": "Tick & Go: Fast Shopping",
-    "settings": "Settings",
     "tabs": {
       "shopping": "Shopping",
       "lists": "Lists",
@@ -80,5 +79,12 @@
     "l": "l",
     "ml": "ml",
     "pack": "pack"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   }
 }

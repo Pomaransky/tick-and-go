@@ -1,9 +1,9 @@
 import { useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { ProductForm } from "@/features/products/components/product-form";
 import { updateProductDefaults } from "@/features/products/actions/updateProductDefaults";
-import { productDefaultsSchema } from "@/features/products/productSchemas";
+import { ProductForm } from "@/features/products/components/product-form";
+import { productDefaultsSchema } from "@/features/products/product-schemas";
 import { formatQuantityInput } from "@/features/products/utils/formatQuantityInput";
 import { getProductName } from "@/features/products/utils/getProductName";
 import { useAppStore } from "@/store/useAppStore";
